@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.java.wiki4.mapper.CategoryMapper">
+
+    <select id="list" resultType="com.java.wiki4.resp.CategoryResp">
+        select * from category
+    </select>
+    <select id="orderBySort" resultType="com.java.wiki4.resp.CategoryResp">
+        select * from category order by sort
+    </select>
+
+    <insert id="insert">
+        insert category (parent,name,sort) values (#{category.parent},#{category.name},#{category.sort})
+    </insert>
+
+    <update id="updateByPrimaryKey">
+        <if test="category.id!=0">
+            update category set parent=#{category.parent},
+            name=#{category.name},sort=#{category.sort} where id=#{category.id}
+        </if>
+    </update>
+
+    <delete id="deleteByPrimaryKey">
+        delete from category where id=#{id}
+    </delete>
+
+</mapper>
