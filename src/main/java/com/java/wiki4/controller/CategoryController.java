@@ -36,9 +36,19 @@ public class CategoryController {
 
     @GetMapping("/list")
 //    @ResponseBody
-    public CommonResp selectByName(@Valid CategoryReq req){
+    public CommonResp sortList(@Valid CategoryReq req){
         CommonResp<PageResp<CategoryResp>> resp = new CommonResp<>();
         PageResp<CategoryResp> PageResp=categoryService.orderBySort(req);
+        resp.setContent(PageResp);
+        return resp;
+    }
+
+
+    @GetMapping("/selectByName")
+//    @ResponseBody
+    public CommonResp selectByName(@Valid CategoryReq req){
+        CommonResp<PageResp<CategoryResp>> resp = new CommonResp<>();
+        PageResp<CategoryResp> PageResp=categoryService.selectByName(req);
         resp.setContent(PageResp);
         return resp;
     }

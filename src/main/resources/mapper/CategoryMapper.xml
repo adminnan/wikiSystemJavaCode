@@ -5,8 +5,13 @@
     <select id="list" resultType="com.java.wiki4.resp.CategoryResp">
         select * from category
     </select>
+
     <select id="orderBySort" resultType="com.java.wiki4.resp.CategoryResp">
         select * from category order by sort
+    </select>
+
+    <select id="selectByName" resultType="com.java.wiki4.resp.CategoryResp">
+        select * from category where name like CONCAT('%', #{category.name}, '%')
     </select>
 
     <insert id="insert">

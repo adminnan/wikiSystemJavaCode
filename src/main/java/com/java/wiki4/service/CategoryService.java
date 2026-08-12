@@ -82,6 +82,35 @@ public class CategoryService {
     }
 
     /**
+     * 根据name模糊排序
+     * @param req
+     * @return
+     */
+    public PageResp<CategoryResp> selectByName(CategoryReq req){
+//        Page<Category> page = PageHelper.startPage(req.getPageNum(), req.getPageSize());
+
+        Page<CategoryResp> page2=new Page<>(req.getPageNum(), req.getPageSize());
+        IPage<CategoryResp> ipage=categoryMapper.selectByName(page2,req);
+//        List<Category> categorys = categoryMapper.selectByExample(categoryExample);
+//        List<CategoryResp> categoryRespList = new ArrayList<>();
+//        for (Category category : categorys) {
+//            CategoryResp categoryResp = new CategoryResp();
+//            BeanUtils.copyProperties(category,categoryResp);
+//            对象复制
+//            CategoryResp categoryResp = CopyUtil.copy(category, CategoryResp.class);
+//            categoryRespList.add(categoryResp);
+//        }
+//        列表复制
+//        List<CategoryResp> categoryRespList = CopyUtil.copyList(categorys, CategoryResp.class);
+//        PageResp<CategoryResp> pageResp = new PageResp<>();
+//        pageResp.setPageNum((page.getPageNum()));
+//        pageResp.setList(categoryRespList);
+//        pageResp.setTotal(categoryRespList.size());
+        PageResp<CategoryResp> pageResp = new PageResp<>();
+        pageResp.setiPage(ipage);
+        return pageResp;
+    }
+    /**
      * 保存
      */
     public void save(CategorySaveReq req) {

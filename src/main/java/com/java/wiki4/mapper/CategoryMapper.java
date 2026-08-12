@@ -10,6 +10,8 @@ import org.apache.ibatis.annotations.Param;
 public interface CategoryMapper {
     IPage<CategoryResp> list(Page page,@Param("request") CategoryReq req);
     IPage<CategoryResp> orderBySort(Page page);
+
+    IPage<CategoryResp> selectByName(Page page,@Param("category") CategoryReq category);
     int insert(@Param("category") Category category);
 
     void updateByPrimaryKey(@Param("category") Category category);

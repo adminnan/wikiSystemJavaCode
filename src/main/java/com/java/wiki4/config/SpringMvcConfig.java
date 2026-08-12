@@ -22,6 +22,7 @@ public class SpringMvcConfig implements WebMvcConfigurer {
                 "/redis/**",
                 "/user/login",
                 "/category/all",
+                "/user/logout/{token}",
                 "/ebook/list",
                 "/doc/all/**",
                 "/doc/vote/**",
